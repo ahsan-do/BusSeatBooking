@@ -1,24 +1,42 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { ClerkProvider } from '@clerk/clerk-expo'
+import { tokenCache } from '@clerk/clerk-expo/token-cache'
+import { Slot } from 'expo-router'
+import SafeView from "@/components/SafeView";
+import { useFonts } from 'expo-font'
+import * as SplashScreen from 'expo-splash-screen'
+import { useEffect } from 'react'
+import {StatusBar} from "expo-status-bar";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+// Keep the splash screen visible while we fetch resources
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+    const [fontsLoaded, fontError] = useFonts({
+        'Inter_18pt-Black': require('../assets/fonts/Inter_18pt-Black.ttf'),
+        'Inter_18pt-Bold': require('../assets/fonts/Inter_18pt-Bold.ttf'),
+        'Inter_18pt-Light': require('../assets/fonts/Inter_18pt-Light.ttf'),
+        'Inter_18pt-Medium': require('../assets/fonts/Inter_18pt-Medium.ttf'),
+        'Inter_18pt-Regular': require('../assets/fonts/Inter_18pt-Regular.ttf'),
+        'Inter_18pt-SemiBold': require('../assets/fonts/Inter_18pt-SemiBold.ttf'),
+        'Inter_18pt-Thin': require('../assets/fonts/Inter_18pt-Thin.ttf'),
+    });
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    useEffect(() => {
+        if (fontsLoaded || fontError) {
+            SplashScreen.hideAsync();
+        }
+    }, [fontsLoaded, fontError]);
+
+    if (!fontsLoaded && !fontError) {
+        return null;
+    }
+
+    return (
+        <ClerkProvider tokenCache={tokenCache}>
+            <SafeView>
+                <StatusBar hidden={true} />
+                <Slot />
+            </SafeView>
+        </ClerkProvider>
+    )
 }
