@@ -1,9 +1,9 @@
 import * as React from "react";
-import Svg, { Path } from "react-native-svg";
-const Arrow = (props) => (
+import Svg, {Path, SvgProps} from "react-native-svg";
+const Arrow = (props:SvgProps) => (
     <Svg
-        width={24}
-        height={24}
+        width={26}
+        height={26}
         viewBox="0 0 24 24"
         fill="none"
         {...props}

@@ -8,6 +8,7 @@ import { Colors } from "@/constants/colors";
 import CustomButton from "@/components/CustomButton";
 import { busTerminals } from "@/data/busTerminals";
 import BusTerminalCard from "@/components/BusTerminalCard";
+import Arrow from "@/assets/svg/Arrow";
 
 export default function Index() {
     const [boarding, setBoarding] = useState('');
@@ -61,6 +62,9 @@ export default function Index() {
                         value={boarding}
                         onChangeText={setBoarding}
                     />
+                    <View style={homeStyles.arrowContainer}>
+                        <Arrow styles={homeStyles.arrow}/>
+                    </View>
                     <CustomTextInput
                         placeholder="Where are you going?"
                         placeholderTextColor={Colors.subTitle}

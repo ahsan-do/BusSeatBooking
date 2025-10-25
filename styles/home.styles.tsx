@@ -101,6 +101,26 @@ export const homeStyles = StyleSheet.create({
     },
     listContent:{
         padding:16,
-    }
+    },
+
+    arrowContainer:{
+        backgroundColor:Colors.dark,
+        borderRadius:30,
+        width:55,
+        height:55,
+        position:'absolute',
+        justifyContent:'center',
+        alignItems:'center',
+        right:25,
+        top:40,
+        elevation:10,
+        shadowColor: '#000',
+        shadowOffset:{
+            width: 0,
+            height: 8,
+        },
+        shadowOpacity: 0.5,
+        zIndex:100,
+    },
 
 })
